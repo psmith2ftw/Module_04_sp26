@@ -1,0 +1,75 @@
+================================================================================
+MODULE 5: AMMONIA SYNTHESIS THERMODYNAMIC ANALYSIS
+Student Data Packet
+================================================================================
+
+Student Name: Chen, Ethan
+Student ID: 20
+Generated: 2026-04-06
+
+--------------------------------------------------------------------------------
+REACTION: N₂(g) + 3 H₂(g) ⇌ 2 NH₃(g)
+--------------------------------------------------------------------------------
+
+STANDARD THERMODYNAMIC DATA (298 K, 1 bar)
+--------------------------------------------------------------------------------
+
+Species    ΔH°f (kJ/mol)        S° (J/mol·K)        
+---------- -------------------- --------------------
+N₂(g)      0.0000               188.0267            
+H₂(g)      0.0000               130.6431            
+NH₃(g)     -46.5354             192.1167            
+
+--------------------------------------------------------------------------------
+HEAT CAPACITY COEFFICIENTS
+--------------------------------------------------------------------------------
+
+Cp(T) = a + b×T + c×T² + d×T⁻²  [J/(mol·K), T in Kelvin]
+
+IMPORTANT: Note the coefficient multipliers below!
+In Excel: Cp = a + b*T/1000 + c*T^2/1000000 + d*100000/T^2
+
+Species    a               b(×10³)         c(×10⁶)         d(×10⁻⁵)       
+---------- --------------- --------------- --------------- ---------------
+N₂(g)      29.208505       -1.551294       0.810175        -2.826144      
+H₂(g)      32.550719       -11.672158      11.532014       -2.691810      
+NH₃(g)     20.585053       50.472338       -15.574675      1.910684       
+
+--------------------------------------------------------------------------------
+CONSTANTS
+--------------------------------------------------------------------------------
+
+Gas constant: R = 8.314 J/(mol·K)
+
+--------------------------------------------------------------------------------
+KEY FORMULAS FOR SPREADSHEET IMPLEMENTATION
+--------------------------------------------------------------------------------
+
+1. Heat capacity: Cp(T) = a + b*T/1000 + c*T^2/1000000 + d*100000/T^2
+2. Reaction ΔCp: ΔCp(T) = 2*Cp(NH₃) - [Cp(N₂) + 3*Cp(H₂)]
+3. Trapezoidal area: Area = 0.5*(f[i] + f[i+1])*ΔT
+4. Cumulative sum: =SUM($G$2:G2) format (expands as you copy down)
+5. Final ΔG: =ΔH - T*ΔS/1000 (convert J to kJ for entropy term)
+
+--------------------------------------------------------------------------------
+YOUR ASSIGNMENT
+--------------------------------------------------------------------------------
+
+1. Calculate ΔH°₂₉₈, ΔS°₂₉₈, and ΔG°₂₉₈ from standard data
+
+2. Calculate ΔG at 61 temperatures from 300 K to 900 K (every 10 K):
+   - Use Shomate equation to calculate Cp(T) for each species
+   - Calculate ΔCp(T) for the reaction
+   - Integrate using trapezoidal rule to get ΔH(T) and ΔS(T)
+   - Calculate ΔG(T) = ΔH(T) - T×ΔS(T)
+
+3. Create two plots:
+   - Plot 1: ΔG vs. Temperature
+   - Plot 2: ΔH and T×ΔS vs. Temperature
+
+4. Find the transition temperature where ΔG = 0
+
+5. Answer analysis questions in your report
+
+See problem statement for detailed instructions and report requirements.
+================================================================================
