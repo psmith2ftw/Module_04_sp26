@@ -32,9 +32,10 @@ Cp(T) = a + bT + cT² + dT⁻²
 The coefficients a, b, c, d are fit to experimental data and carry no fundamental theoretical interpretation — they are a practical description of observed behavior, accurate to better than 1% over typical engineering temperature ranges. The same approach underlies other engineering correlations (Antoine equation for vapor pressure, Andrade equation for viscosity) and reflects a broader engineering principle: a well-fit empirical model is often more useful than an imperfect theoretical one.
 
 What makes the Shomate equation particularly powerful for this problem is that it simultaneously determines how **both** ΔH and ΔS change with temperature — through two different integrals of the same Cp function. This follows from two fundamental thermodynamic relationships: 
-$ \Delta H(T) = \Delta H^{\circ}_{298} + \int_{298}^{T} \Delta C_p(T') \mathit{dT'}$ [Kirchhoff's Law] $
 
-$\Delta S(T) = \Delta S_{298}^{\circ} + \int_{298}^{T}\Delta C_p(T')/T'  \mathit{dT'} $ [From dS = Cp/T dT] $
+$\Delta H(T) = \Delta H_{\circ}^{298} + \int_{298}^{T}\Delta C_p(T') \mathit{dT'}$ [Kirchhoff's Law]
+
+$\Delta S(T) = \Delta S_{\circ}^{298} + \int_{298}^{T}\Delta C_p(T')/T' \mathit{dT'}$ [From dS = Cp/T dT]
 
 
 
